@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon Special Offer</title>
+    <link
+      rel="shortcut icon"
+      href="https://www.amazon.com/favicon.ico"
+      type="image/x-icon"
+    />
+    <!-- Font Awesome icon CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      /* Enhanced CSS with animations */
+      :root {
+        --primary-bg: #ffffffe2;
+        --accent-orange: #ff9900;
+        --accent-dark: #131a35;
+        --text-dark: #322e2e;
+        --success-green: #4ff924;
+        --code-bg: #949090eb;
+        --comment-bg: #f2f1f0;
+        --amazon-blue: #146eb4;
+        --amazon-dark: #232f3e;
+      }
+
+      body {
+        min-height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1570857502809-08184874388e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80")
+            center/cover no-repeat;
+        font-family: "Amazon Ember", Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #333;
+      }
+
+      main {
+        padding: 20px;
+        max-height: 100vh;
+        overflow-y: auto;
+      }
+
+      main::-webkit-scrollbar {
+        width: 0;
+      }
+
+      /* Animation classes */
+      .fade-in {
+        animation: fadeIn 1s ease-in-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .slide-in-left {
+        animation: slideInLeft 0.8s ease-out;
+      }
+
+      @keyframes slideInLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .slide-in-right {
+        animation: slideInRight 0.8s ease-out;
+      }
+
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(50px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .pulse {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .popup {
+        display: inline-block;
+        padding: 14px 22px;
+        background: var(--accent-orange);
+        color: #fff;
+        border-radius: 10px;
+        font-size: 20px;
+        font-weight: 700;
+        animation: pop 0.35s ease;
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      /* First Section */
+      #FirstSection {
+        background-color: var(--primary-bg);
+        padding: 40px;
+        max-width: 800px;
+        margin: 0 auto 20px;
+        text-align: center;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        animation: fadeIn 1s ease-out;
+      }
+
+      #adImage {
+        position: relative;
+        max-width: 550px;
+        margin: 0 auto;
+        padding: 25px;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        backdrop-filter: blur(5px);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 153, 0, 0.2),
+          rgba(20, 110, 180, 0.2)
+        );
+        overflow: hidden;
+        border: 2px solid var(--accent-orange);
+      }
+
+      #img1 {
+        max-width: 350px;
+        height: auto;
+        transition: transform 0.5s ease;
+      }
+
+      #img1:hover {
+        transform: scale(1.05) rotate(2deg);
+      }
+
+      #img2 {
+        max-width: 100px;
+        height: auto;
+        transition: transform 0.5s ease;
+      }
+
+      #img2:hover {
+        transform: scale(1.1);
+      }
+
+      #customerInfo h6 {
+        font-size: 24px;
+        color: var(--text-dark);
+        margin-bottom: 15px;
+      }
+
+      #customerInfo p {
+        color: var(--text-dark);
+        margin-bottom: 15px;
+        line-height: 1.6;
+      }
+
+      #codeSection {
+        background-color: var(--code-bg);
+        max-width: 280px;
+        margin: 0 auto;
+        font-size: 18px;
+        padding: 8px 20px;
+        border: 2px dashed #7b7373;
+        color: var(--success-green);
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+      }
+
+      #codeSection:hover {
+        background-color: #a39e9e;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      #activateCodeBtn {
+        background-color: var(--accent-orange);
+        color: #fff;
+        font-weight: bold;
+        padding: 12px 40px;
+        transition: all 0.3s ease;
+        border: none;
+        position: relative;
+        overflow: hidden;
+      }
+
+      #activateCodeBtn:hover {
+        background-color: var(--accent-dark);
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(255, 153, 0, 0.4);
+      }
+
+      #activateCodeBtn:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        background: rgba(255, 255, 255, 0.5);
+        opacity: 0;
+        border-radius: 100%;
+        transform: scale(1, 1) translate(-50%);
+        transform-origin: 50% 50%;
+      }
+
+      #activateCodeBtn:focus:not(:active)::after {
+        animation: ripple 1s ease-out;
+      }
+
+      @keyframes ripple {
+        0% {
+          transform: scale(0, 0);
+          opacity: 1;
+        }
+        20% {
+          transform: scale(25, 25);
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: scale(40, 40);
+        }
+      }
+
+      #showTime {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        display: block;
+        margin-top: 10px;
+      }
+
+      /* Comments Section */
+      #comments {
+        background-color: #fff;
+        padding: 30px;
+        max-width: 650px;
+        margin: 0 auto;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        animation: slideInRight 1s ease-out;
+      }
+
+      .comment-item {
+        display: flex;
+        gap: 15px;
+        align-items: flex-start;
+        margin-bottom: 25px;
+        padding: 15px;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+      }
+
+      .comment-item:hover {
+        background-color: #f9f9f9;
+        transform: translateX(5px);
+      }
+
+      .comment-item.reply {
+        margin-left: 40px;
+        margin-top: -20px;
+        max-width: 92%;
+        background-color: #f5f5f5;
+        border-left: 4px solid var(--amazon-blue);
+      }
+
+      .user-avatar {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 3px solid var(--accent-orange);
+        transition: all 0.3s ease;
+      }
+
+      .user-avatar:hover {
+        transform: scale(1.1);
+        border-color: var(--amazon-blue);
+      }
+
+      .comment-content {
+        flex-grow: 1;
+      }
+
+      .comment-text {
+        padding: 12px;
+        border-radius: 12px;
+        background-color: var(--comment-bg);
+        text-align: start;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .comment-text:after {
+        content: "";
+        position: absolute;
+        left: -10px;
+        top: 20px;
+        width: 0;
+        height: 0;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        border-right: 10px solid var(--comment-bg);
+      }
+
+      .comment-text h6 {
+        color: var(--amazon-blue);
+        font-weight: bold;
+        margin-bottom: 5px;
+      }
+
+      .comment-text p {
+        font-size: 14px;
+        margin-bottom: 0;
+      }
+
+      .comment-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 8px;
+        font-size: 14px;
+      }
+
+      .comment-actions {
+        color: var(--amazon-blue);
+      }
+
+      .comment-actions small {
+        color: #848487;
+      }
+
+      .like-count {
+        display: flex;
+        align-items: center;
+        border-radius: 20px;
+        padding: 4px 8px;
+        gap: 5px;
+        background-color: #f2eeee;
+        transition: all 0.3s ease;
+      }
+
+      .like-count:hover {
+        background-color: #e8e8e8;
+        transform: translateY(-2px);
+      }
+
+      .like-icons {
+        display: flex;
+        gap: 2px;
+      }
+
+      .like-icons img {
+        width: 18px;
+        height: 18px;
+        transition: transform 0.3s ease;
+      }
+
+      .like-icons img:hover {
+        transform: scale(1.2);
+      }
+
+      /* Final Result Section */
+      #finalResult {
+        display: none;
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      .final-content {
+        text-align: center;
+      }
+
+      .option-buttons {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .option-btn,
+      .finalConfirmBtn {
+        width: 150px;
+        font-weight: bold;
+        border-radius: 30px !important;
+        color: #fff;
+        background-color: var(--accent-orange) !important;
+        transition: all 0.3s ease;
+        border: none;
+        padding: 10px 20px;
+      }
+
+      .option-btn:hover,
+      .finalConfirmBtn:hover {
+        background-color: var(--accent-dark) !important;
+        transform: scale(1.05) translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .cart-summary {
+        background: linear-gradient(
+          135deg,
+          var(--amazon-dark),
+          var(--amazon-blue)
+        );
+        color: #fff;
+        padding: 15px 30px;
+        max-width: 350px;
+        margin: 0 auto;
+        text-align: center;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        animation: pulse 3s infinite;
+      }
+
+      .cart-summary:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Draw Section Animation */
+      #drawSection {
+        position: relative;
+        overflow: hidden;
+      }
+
+      #drawImage {
+        transition: all 0.5s ease;
+        animation: float 4s ease-in-out infinite;
+      }
+
+      /* Modal Styles */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+        backdrop-filter: blur(5px);
+        animation: fadeIn 0.3s ease-out;
+      }
+
+      .modal-content {
+        background: #fff;
+        border-radius: 15px;
+        padding: 30px;
+        width: 90%;
+        max-width: 450px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        transform: scale(0.9);
+        animation: pop 0.4s ease-out forwards;
+        border-top: 5px solid var(--accent-orange);
+      }
+
+      .modal-content h5 {
+        color: var(--amazon-dark);
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .modal-content p {
+        color: #666;
+        margin-bottom: 20px;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        #FirstSection {
+          padding: 25px;
+        }
+
+        #adImage {
+          padding: 20px;
+        }
+
+        #img1 {
+          max-width: 280px;
+        }
+
+        #img2 {
+          max-width: 80px;
+        }
+
+        .user-avatar {
+          width: 50px;
+          height: 50px;
+        }
+
+        .comment-item.reply {
+          margin-left: 30px;
+        }
+
+        .comment-text:after {
+          display: none;
+        }
+      }
+
+      @media (max-width: 576px) {
+        main {
+          padding: 10px;
+        }
+
+        #FirstSection,
+        #comments {
+          padding: 15px;
+          width: 100%;
+          max-width: 100%;
+          box-sizing: border-box;
+        }
+
+        #img1 {
+          max-width: 200px;
+        }
+
+        #img2 {
+          max-width: 60px;
+        }
+
+        #customerInfo h6,
+        #showTime {
+          font-size: 18px;
+        }
+
+        #customerInfo p {
+          font-size: 14px;
+        }
+
+        #codeSection {
+          font-size: 14px;
+          padding: 6px 15px;
+        }
+
+        #activateCodeBtn {
+          padding: 10px 30px;
+          font-size: 14px;
+        }
+
+        .comment-item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .user-avatar {
+          width: 40px;
+          height: 40px;
+        }
+
+        .option-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .option-btn {
+          width: 100%;
+          max-width: 200px;
+        }
+
+        .comment-meta {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <!-- Activation Section -->
+      <section id="FirstSection">
+        <div id="adImage">
+          <img
+            id="img1"
+            src="https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            alt="Prize options"
+            class="float"
+          />
+          <img
+            id="img2"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/1000px-Amazon_logo.svg.png"
+            alt="Amazon logo"
+            class="slide-in-right"
+            style="max-width: 120px"
+          />
+        </div>
+
+        <!-- Customer Info Section -->
+        <div id="customerInfo" class="slide-in-left">
+          <h6 id="showOnClick" class="d-none">Verifying your award...</h6>
+          <h6>Dear Customer (ID: AMA592-Z481-0N)</h6>
+          <p>
+            You have received our unique BIRTHDAY GIFT code! Your code contains
+            one of the prizes. What can it be? A TV, a coffee maker, an Amazon
+            gift card, a PlayStation 5, a camera and many more of the 100 prizes
+            available this month.
+          </p>
+          <p>Redeem your personal code to see what your prize is.</p>
+          <div id="codeSection" class="pulse">
+            <span>AMA592-Z481-0N</span>
+          </div>
+        </div>
+
+        <!-- Image Draw Animation Section -->
+        <div
+          id="drawSection"
+          class="d-none justify-content-center align-items-center m-auto flex-column"
+          style="height: 200px"
+        >
+          <img
+            id="drawImage"
+            src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            alt="Prize"
+            style="max-width: 200px; display: none"
+          />
+        </div>
+
+        <!-- Final Prize Result Section -->
+        <div id="finalResult" class="final-content">
+          <!-- Content will be dynamically populated by JavaScript -->
+        </div>
+
+        <div id="Also" class="fade-in">
+          <button
+            id="activateCodeBtn"
+            class="btn btn-lg px-5 py-3 rounded-pill pulse"
+          >
+            Activate the Code now
+          </button>
+          <p>* The Code expires in:</p>
+          <span id="showTime"></span>
+        </div>
+      </section>
+
+      <!-- Comments Section -->
+      <section id="comments">
+        <div id="commentsHeader">
+          <h4 class="text-center">
+            <i class="fas fa-envelope"></i> 68 comments on this
+          </h4>
+        </div>
+
+        <!-- Comment 1 -->
+        <div class="comment-item">
+          <img
+            class="user-avatar"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+            alt="Borris Irwin"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Borris Irwin</h6>
+              <p>
+                Thanks for the Macbook! Mine was old enough, and I work from
+                home a lot these days. Thanks again
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>19 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/126/126473.png"
+                    alt="Like"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107845.png"
+                    alt="Love"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 2 -->
+        <div class="comment-item">
+          <img
+            class="user-avatar"
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+            alt="Cheryl Maison"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Cheryl Maison</h6>
+              <p>
+                Can I try again? I'm not very happy with the microwave. It is
+                not healthy to use it!
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>36 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107701.png"
+                    alt="Wow"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107952.png"
+                    alt="Sad"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 3 (Reply) -->
+        <div class="comment-item reply">
+          <img
+            class="user-avatar"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/1000px-Amazon_logo.svg.png"
+            alt="Amazon"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Amazon</h6>
+              <p>
+                We are very sorry to hear it. Unfortunately it is not possible
+                to change the prize. We suggest you gift it to one of your
+                friends or relatives, and we invite you to enter our next
+                giveaway.
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>32 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107952.png"
+                    alt="Sad"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107701.png"
+                    alt="Wow"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 4 -->
+        <div class="comment-item">
+          <img
+            class="user-avatar"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+            alt="Georgie Henderson"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Georgie Henderson</h6>
+              <p>Thank you! I just received a delivery confirmation</p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>48 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/126/126473.png"
+                    alt="Like"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107845.png"
+                    alt="Love"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 5 -->
+        <div class="comment-item">
+          <img
+            class="user-avatar"
+            src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+            alt="Katie Sterling"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Katie Sterling</h6>
+              <p>
+                What happened? I accidentally refreshed the page and now I can't
+                access the submission form anymore. :(
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>1 hour ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107701.png"
+                    alt="Wow"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107952.png"
+                    alt="Sad"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 6 (Reply) -->
+        <div class="comment-item reply">
+          <img
+            class="user-avatar"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/1000px-Amazon_logo.svg.png"
+            alt="Amazon"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Amazon</h6>
+              <p>
+                Once you refresh the page, your personal code expires. It is
+                very important to activate the code before it expires and not to
+                close or refresh the page until you type in the delivery
+                details.
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>21 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107952.png"
+                    alt="Sad"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107701.png"
+                    alt="Wow"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmationModal">
+      <div class="modal-content">
+        <h5>
+          Confirmed! We will start preparing the delivery of the prize as soon
+          as you fill in the details of your correct address (ATTENTION: we only
+          ship to valid addresses).
+        </h5>
+        <p>Reminder: only covers a small delivery fee of 1,00$</p>
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <button class="btn btn-secondary" id="cancelOrderBtn">Cancel</button>
+          <button class="btn btn-warning btn-lg" id="confirmOrderBtn">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      // Enhanced JavaScript with animations
+
+      // Enhanced JavaScript with animations
+      document.addEventListener("DOMContentLoaded", function () {
+        // Configuration
+        const CONFIG = {
+          duration: 30 * 60 * 1000, // 30 minutes
+          images: [
+            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1547082299-de196ea013d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+            "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80",
+          ],
+          finalPrize:
+            "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80",
+        };
+
+        // State management
+        const state = {
+          selectedColor: "",
+          selectedStorage: "",
+          countdownInterval: null,
+          animationIntervals: [],
+        };
+
+        // DOM Elements
+        const elements = {
+          showTime: document.getElementById("showTime"),
+          activateCodeBtn: document.getElementById("activateCodeBtn"),
+          showOnClick: document.getElementById("showOnClick"),
+          customerInfo: document.getElementById("customerInfo"),
+          alsoSection: document.getElementById("Also"),
+          drawSection: document.getElementById("drawSection"),
+          drawImage: document.getElementById("drawImage"),
+          adImage: document.getElementById("adImage"),
+          finalResult: document.getElementById("finalResult"),
+          confirmationModal: document.getElementById("confirmationModal"),
+          cancelOrderBtn: document.getElementById("cancelOrderBtn"),
+          confirmOrderBtn: document.getElementById("confirmOrderBtn"),
+        };
+
+        // Initialize the page
+        function init() {
+          startCountdown();
+          setupEventListeners();
+          addScrollAnimations();
+        }
+
+        // Countdown timer with animation
+        function startCountdown() {
+          const endTime = Date.now() + CONFIG.duration;
+
+          function updateCountdown() {
+            const remaining = endTime - Date.now();
+
+            if (remaining <= 0) {
+              clearInterval(state.countdownInterval);
+              elements.showTime.innerHTML = `<span class="popup">⏰ Time is over! Deal window ended.</span>`;
+              elements.activateCodeBtn.disabled = true;
+              elements.activateCodeBtn.classList.remove("pulse");
+              elements.activateCodeBtn.style.opacity = "0.6";
+              return;
+            }
+
+            const totalSeconds = Math.floor(remaining / 1000);
+            const minutes = String(Math.floor(totalSeconds / 60)).padStart(
+              2,
+              "0"
+            );
+            const seconds = String(totalSeconds % 60).padStart(2, "0");
+
+            // Add animation to countdown numbers
+            if (elements.showTime.textContent !== `${minutes}:${seconds}`) {
+              elements.showTime.classList.add("countdown-change");
+              setTimeout(() => {
+                elements.showTime.textContent = `${minutes}:${seconds}`;
+                elements.showTime.classList.remove("countdown-change");
+              }, 100);
+            }
+          }
+
+          updateCountdown();
+          state.countdownInterval = setInterval(updateCountdown, 500);
+        }
+
+        // Add scroll animations to elements
+        function addScrollAnimations() {
+          const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px",
+          };
+
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("animate-in");
+              }
+            });
+          }, observerOptions);
+
+          // Observe comment items for scroll animations
+          document.querySelectorAll(".comment-item").forEach((item) => {
+            observer.observe(item);
+          });
+        }
+
+        // Event listeners setup
+        function setupEventListeners() {
+          elements.activateCodeBtn.addEventListener("click", startPrizeReveal);
+          elements.cancelOrderBtn.addEventListener("click", closeModal);
+          elements.confirmOrderBtn.addEventListener("click", confirmOrder);
+
+          // Add hover effects to buttons
+          const buttons = document.querySelectorAll("button");
+          buttons.forEach((button) => {
+            button.addEventListener("mouseenter", function () {
+              this.style.transform = "translateY(-2px)";
+              this.style.boxShadow = "0 5px 15px rgba(0, 0, 0, 0.2)";
+            });
+
+            button.addEventListener("mouseleave", function () {
+              this.style.transform = "translateY(0)";
+              this.style.boxShadow = "none";
+            });
+          });
+        }
+
+        // Prize reveal process with enhanced animations
+        function startPrizeReveal() {
+          // Add click animation to button
+          elements.activateCodeBtn.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            elements.activateCodeBtn.style.transform = "";
+          }, 100);
+
+          // Hide customer info and activation button with animation
+          hideElements();
+
+          // Show verification text with animation
+          elements.showOnClick.classList.remove("d-none");
+          elements.showOnClick.style.opacity = "0";
+          elements.showOnClick.style.transform = "translateY(10px)";
+
+          setTimeout(() => {
+            elements.showOnClick.style.opacity = "1";
+            elements.showOnClick.style.transform = "translateY(0)";
+            animateVerificationText();
+          }, 300);
+
+          // Start prize animation
+          startPrizeAnimation();
+        }
+
+        function hideElements() {
+          Array.from(elements.customerInfo.children).forEach((child) => {
+            if (child.id !== "showOnClick") {
+              child.style.opacity = "0";
+              child.style.transform = "translateY(10px)";
+              setTimeout(() => {
+                child.style.display = "none";
+              }, 300);
+            }
+          });
+
+          Array.from(elements.alsoSection.children).forEach((child) => {
+            child.style.opacity = "0";
+            child.style.transform = "translateY(10px)";
+            setTimeout(() => {
+              child.style.display = "none";
+            }, 300);
+          });
+        }
+
+        function animateVerificationText() {
+          let dotCount = 0;
+
+          const interval = setInterval(() => {
+            dotCount = (dotCount + 1) % 4;
+            elements.showOnClick.textContent =
+              "Verifying your award" + ".".repeat(dotCount);
+          }, 500);
+
+          state.animationIntervals.push(interval);
+        }
+
+        function startPrizeAnimation() {
+          elements.drawSection.classList.remove("d-none");
+          elements.drawImage.style.display = "block";
+          elements.drawImage.style.opacity = "0";
+          elements.drawImage.style.transform = "scale(0.8)";
+
+          // Animate draw section in
+          setTimeout(() => {
+            elements.drawSection.style.opacity = "1";
+            elements.drawImage.style.opacity = "1";
+            elements.drawImage.style.transform = "scale(1)";
+          }, 100);
+
+          let currentIndex = 0;
+          const totalImages = CONFIG.images.length;
+
+          const interval = setInterval(() => {
+            // Fade out current image
+            elements.drawImage.style.opacity = "0";
+            elements.drawImage.style.transform = "scale(0.9)";
+
+            setTimeout(() => {
+              elements.drawImage.src = CONFIG.images[currentIndex];
+
+              // Fade in new image
+              setTimeout(() => {
+                elements.drawImage.style.opacity = "1";
+                elements.drawImage.style.transform = "scale(1)";
+              }, 50);
+
+              currentIndex++;
+
+              if (currentIndex >= totalImages) {
+                clearInterval(interval);
+                finishPrizeReveal();
+              }
+            }, 150);
+          }, 300);
+
+          state.animationIntervals.push(interval);
+        }
+
+        function finishPrizeReveal() {
+          // Clear all animation intervals
+          state.animationIntervals.forEach((interval) =>
+            clearInterval(interval)
+          );
+          state.animationIntervals = [];
+
+          // Show final prize with animation
+          elements.drawImage.style.opacity = "0";
+          elements.drawImage.style.transform = "scale(0.8) rotate(-5deg)";
+
+          setTimeout(() => {
+            elements.drawImage.src = CONFIG.finalPrize;
+
+            setTimeout(() => {
+              elements.drawImage.style.opacity = "1";
+              elements.drawImage.style.transform = "scale(1) rotate(0deg)";
+
+              // Add celebration effect
+              elements.drawSection.classList.add("celebrate");
+
+              setTimeout(() => {
+                elements.drawSection.style.opacity = "0";
+                elements.drawSection.style.transform = "translateY(20px)";
+
+                setTimeout(() => {
+                  elements.drawSection.classList.add("d-none");
+
+                  // Animate adImage change
+                  elements.adImage.style.opacity = "0";
+                  elements.adImage.style.transform = "scale(0.9)";
+
+                  setTimeout(() => {
+                    elements.adImage.innerHTML = `<img src="${CONFIG.finalPrize}" alt="Final Prize" style="max-width:250px;" class="float">`;
+
+                    // Animate new content in
+                    setTimeout(() => {
+                      elements.adImage.style.opacity = "1";
+                      elements.adImage.style.transform = "scale(1)";
+                      showColorSelection();
+                    }, 300);
+                  }, 500);
+                }, 500);
+              }, 1500);
+            }, 300);
+          }, 300);
+        }
+
+        // Step 1: Color selection with animations
+        function showColorSelection() {
+          elements.finalResult.style.display = "block";
+          elements.finalResult.style.opacity = "0";
+          elements.finalResult.style.transform = "translateY(20px)";
+
+          elements.finalResult.innerHTML = `
+      <h2 class="slide-in-left">Congratulations!</h2>
+      <p class="slide-in-right">Your prize is: <strong>iPhone 12 Pro (current market value: $1.299,99)</strong></p>
+      <div id="codeSection" class="container pulse">
+        Code: <span>AMA592-Z481-0N</span>
+      </div>
+      <p class="fade-in">Please select the specifications of your iPhone</p>
+      <p class="fade-in">Choose the color you would like to have:</p>
+      <div id="option-buttons" class="option-buttons">
+        <button class="btn rounded-pill bg-warning option-btn" data-color="Pacific Blue">Pacific Blue</button>
+        <button class="btn rounded-pill bg-warning option-btn" data-color="Graphite">Graphite</button>
+        <button class="btn rounded-pill bg-warning option-btn" data-color="Silver">Silver</button>
+        <button class="btn rounded-pill bg-warning option-btn" data-color="Gold">Gold</button>
+      </div>
+      <div class="cart-summary fade-in">
+        <h3><i class="fa-solid fa-cart-shopping"></i></h3>
+        <h3>Your price: 1,00$ shipping costs</h3>
+      </div>
+    `;
+
+          // Animate final result in
+          setTimeout(() => {
+            elements.finalResult.style.opacity = "1";
+            elements.finalResult.style.transform = "translateY(0)";
+
+            // Add event listeners to color buttons with animation
+            const colorButtons =
+              elements.finalResult.querySelectorAll(".option-btn");
+            colorButtons.forEach((button, index) => {
+              // Stagger button animations
+              button.style.opacity = "0";
+              button.style.transform = "translateY(10px)";
+
+              setTimeout(() => {
+                button.style.opacity = "1";
+                button.style.transform = "translateY(0)";
+              }, index * 100);
+
+              button.addEventListener("click", function () {
+                // Add click animation
+                this.style.transform = "scale(0.95)";
+                setTimeout(() => {
+                  this.style.transform = "";
+                }, 100);
+
+                state.selectedColor = this.getAttribute("data-color");
+                showStorageSelection();
+              });
+            });
+          }, 100);
+        }
+
+        // Step 2: Storage selection with animations
+        function showStorageSelection() {
+          elements.finalResult.style.opacity = "0.8";
+          elements.finalResult.style.transform = "scale(0.98)";
+
+          setTimeout(() => {
+            elements.finalResult.innerHTML = `
+        <h2 class="slide-in-left">Congratulations!</h2>
+        <p class="slide-in-right">Choose the storage capacity of your iPhone:</p>
+        <div class="option-buttons">
+          <button class="btn rounded-pill bg-info option-btn" data-storage="128GB">128GB</button>
+          <button class="btn rounded-pill bg-info option-btn" data-storage="256GB">256GB</button>
+          <button class="btn rounded-pill bg-info option-btn" data-storage="512GB">512GB</button>
+        </div>
+        <div class="cart-summary fade-in">
+          <h3><i class="fa-solid fa-cart-shopping"></i></h3>
+          <h3>Your price: 1,00$ shipping costs</h3>
+        </div>
+      `;
+
+            // Animate content in
+            elements.finalResult.style.opacity = "1";
+            elements.finalResult.style.transform = "scale(1)";
+
+            // Add event listeners to storage buttons
+            const storageButtons =
+              elements.finalResult.querySelectorAll(".option-btn");
+            storageButtons.forEach((button, index) => {
+              // Stagger button animations
+              button.style.opacity = "0";
+              button.style.transform = "translateY(10px)";
+
+              setTimeout(() => {
+                button.style.opacity = "1";
+                button.style.transform = "translateY(0)";
+              }, index * 100);
+
+              button.addEventListener("click", function () {
+                // Add click animation
+                this.style.transform = "scale(0.95)";
+                setTimeout(() => {
+                  this.style.transform = "";
+                }, 100);
+
+                state.selectedStorage = this.getAttribute("data-storage");
+                showLoader();
+              });
+            });
+          }, 300);
+        }
+
+        // Step 3: Loading animation with enhanced effects
+        function showLoader() {
+          elements.finalResult.style.opacity = "0.8";
+
+          setTimeout(() => {
+            elements.finalResult.innerHTML = `
+        <div class="loader-container">
+          <div class="spinner"></div>
+          <p id="dotLoader">Loading</p>
+        </div>
+      `;
+
+            elements.finalResult.style.opacity = "1";
+
+            let dotCount = 0;
+            const interval = setInterval(() => {
+              dotCount = (dotCount + 1) % 4;
+              document.getElementById("dotLoader").textContent =
+                "Loading" + ".".repeat(dotCount);
+            }, 400);
+
+            state.animationIntervals.push(interval);
+
+            setTimeout(() => {
+              clearInterval(interval);
+              runTypingAnimation();
+            }, 2000);
+          }, 300);
+        }
+
+        // Typing animation with enhanced effects
+        function runTypingAnimation() {
+          elements.finalResult.style.opacity = "0.8";
+
+          setTimeout(() => {
+            elements.finalResult.innerHTML = `<div id="typingDiv"></div>`;
+            elements.finalResult.style.opacity = "1";
+
+            const typingDiv = document.getElementById("typingDiv");
+            typingDiv.style.minHeight = "100px";
+
+            const lines = [
+              "Preparing your iPhone 12 Pro...",
+              "Configuring your selection...",
+              "Finalizing order details...",
+            ];
+
+            let cycle = 0;
+
+            function typeText(lines, callback) {
+              let lineIndex = 0;
+              let charIndex = 0;
+              typingDiv.innerHTML = "";
+              typingDiv.style.opacity = "0";
+
+              setTimeout(() => {
+                typingDiv.style.opacity = "1";
+
+                function typeChar() {
+                  if (lineIndex < lines.length) {
+                    if (charIndex < lines[lineIndex].length) {
+                      typingDiv.innerHTML =
+                        lines.slice(0, lineIndex).join("<br>") +
+                        "<br>" +
+                        lines[lineIndex].substring(0, charIndex + 1);
+                      charIndex++;
+                      setTimeout(typeChar, 50);
+                    } else {
+                      lineIndex++;
+                      charIndex = 0;
+                      setTimeout(typeChar, 500);
+                    }
+                  } else {
+                    typingDiv.style.opacity = "0";
+                    setTimeout(() => {
+                      typingDiv.style.opacity = "1";
+                      callback();
+                    }, 500);
+                  }
+                }
+
+                typeChar();
+              }, 300);
+            }
+
+            function runCycle() {
+              typeText(lines, () => {
+                cycle++;
+                if (cycle < 1) {
+                  runCycle();
+                } else {
+                  showFinalConfirmation();
+                }
+              });
+            }
+
+            runCycle();
+          }, 300);
+        }
+
+        // Step 4: Final confirmation with animations
+        function showFinalConfirmation() {
+          elements.finalResult.style.opacity = "0.8";
+          elements.finalResult.style.transform = "scale(0.98)";
+
+          setTimeout(() => {
+            elements.finalResult.innerHTML = `
+        <h3 class="slide-in-left">Your iPhone 12 Pro</h3>
+        <p class="fade-in"><strong>Color:</strong> ${state.selectedColor}</p>
+        <p class="fade-in"><strong>Storage:</strong> ${state.selectedStorage}</p>
+        <p class="fade-in">You will receive <strong>[1] iPhone 12 Pro</strong> in 5 business days.</p>
+        <button class="btn bg-warning rounded-pill px-4 mt-3 finalConfirmBtn pulse" id="finalConfirmBtn">Confirm And Order</button>
+      `;
+
+            elements.finalResult.style.opacity = "1";
+            elements.finalResult.style.transform = "scale(1)";
+
+            document
+              .getElementById("finalConfirmBtn")
+              .addEventListener("click", showConfirmationModal);
+          }, 300);
+        }
+
+        // Modal functions with animations
+        function showConfirmationModal() {
+          elements.confirmationModal.style.display = "flex";
+          elements.confirmationModal.style.opacity = "0";
+
+          setTimeout(() => {
+            elements.confirmationModal.style.opacity = "1";
+          }, 10);
+        }
+
+        function closeModal() {
+          elements.confirmationModal.style.opacity = "0";
+
+          setTimeout(() => {
+            elements.confirmationModal.style.display = "none";
+          }, 300);
+        }
+
+        function confirmOrder() {
+          // Add confirmation animation
+          elements.confirmOrderBtn.style.transform = "scale(0.95)";
+          elements.confirmOrderBtn.textContent = "Processing...";
+
+          setTimeout(() => {
+            elements.confirmOrderBtn.style.transform = "";
+            elements.confirmOrderBtn.innerHTML = `<i class="fas fa-check"></i> Confirmed!`;
+
+            setTimeout(() => {
+              alert("Order Confirmed ✅");
+              closeModal();
+
+              // Add celebration effect to the whole page
+              document.body.classList.add("celebrate");
+              setTimeout(() => {
+                document.body.classList.remove("celebrate");
+              }, 2000);
+            }, 1000);
+          }, 500);
+        }
+
+        // Initialize the application
+        init();
+      });
+    </script>
+  </body>
+</html>

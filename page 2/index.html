@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amazon</title>
+    <link
+      rel="shortcut icon"
+      href="https://www.amazon.com/favicon.ico"
+      type="image/x-icon"
+    />
+    <!-- Font Awsome icon CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+
+  <body>
+    <main>
+      <!-- Activation Section -->
+      <section id="FirstSection">
+        <div id="adImage">
+          <img
+            id="img1"
+            src="https://images.unsplash.com/photo-1609081219090-a6d81d3085bf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            alt="Prize options"
+            class="float"
+          />
+          <img
+            id="img2"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/1000px-Amazon_logo.svg.png"
+            alt="Amazon logo"
+            class="slide-in-right"
+            style="max-width: 120px"
+          />
+        </div>
+
+        <!-- Customer Info Section -->
+        <div id="customerInfo" class="slide-in-left">
+          <h6 id="showOnClick" class="d-none">Verifying your award...</h6>
+          <h6>Dear Customer (ID: AMA592-Z481-0N)</h6>
+          <p>
+            You have received our unique BIRTHDAY GIFT code! Your code contains
+            one of the prizes. What can it be? A TV, a coffee maker, an Amazon
+            gift card, a PlayStation 5, a camera and many more of the 100 prizes
+            available this month.
+          </p>
+          <p>Redeem your personal code to see what your prize is.</p>
+          <div id="codeSection" class="pulse">
+            <span>AMA592-Z481-0N</span>
+          </div>
+        </div>
+
+        <!-- Image Draw Animation Section -->
+        <div
+          id="drawSection"
+          class="d-none justify-content-center align-items-center m-auto flex-column"
+          style="height: 200px"
+        >
+          <img
+            id="drawImage"
+            src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            alt="Prize"
+            style="max-width: 200px; display: none"
+          />
+        </div>
+
+        <!-- Final Prize Result Section -->
+        <div id="finalResult" class="final-content">
+          <!-- Content will be dynamically populated by JavaScript -->
+        </div>
+
+        <div id="Also" class="fade-in">
+          <button
+            id="activateCodeBtn"
+            class="btn btn-lg px-5 py-3 rounded-pill pulse"
+          >
+            Activate the Code now
+          </button>
+          <p>* The Code expires in:</p>
+          <span id="showTime"></span>
+        </div>
+      </section>
+
+      <!-- Comments Section -->
+      <section id="comments">
+        <div id="commentsHeader">
+          <h4 class="text-center">
+            <i class="fas fa-envelope"></i> 68 comments on this
+          </h4>
+        </div>
+
+        <!-- Comment 1 -->
+        <div class="comment-item">
+          <img
+            class="user-avatar"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+            alt="Borris Irwin"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Borris Irwin</h6>
+              <p>
+                Thanks for the Macbook! Mine was old enough, and I work from
+                home a lot these days. Thanks again
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>19 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/126/126473.png"
+                    alt="Like"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107845.png"
+                    alt="Love"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 2 -->
+        <div class="comment-item">
+          <img
+            class="user-avatar"
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+            alt="Cheryl Maison"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Cheryl Maison</h6>
+              <p>
+                Can I try again? I'm not very happy with the microwave. It is
+                not healthy to use it!
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>36 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107701.png"
+                    alt="Wow"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107952.png"
+                    alt="Sad"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 3 (Reply) -->
+        <div class="comment-item reply">
+          <img
+            class="user-avatar"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/1000px-Amazon_logo.svg.png"
+            alt="Amazon"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Amazon</h6>
+              <p>
+                We are very sorry to hear it. Unfortunately it is not possible
+                to change the prize. We suggest you gift it to one of your
+                friends or relatives, and we invite you to enter our next
+                giveaway.
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>32 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107952.png"
+                    alt="Sad"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107701.png"
+                    alt="Wow"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 4 -->
+        <div class="comment-item">
+          <img
+            class="user-avatar"
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+            alt="Georgie Henderson"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Georgie Henderson</h6>
+              <p>Thank you! I just received a delivery confirmation</p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>48 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/126/126473.png"
+                    alt="Like"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107845.png"
+                    alt="Love"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 5 -->
+        <div class="comment-item">
+          <img
+            class="user-avatar"
+            src="https://images.unsplash.com/photo-1517841905240-472988babdf9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=300&q=80"
+            alt="Katie Sterling"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Katie Sterling</h6>
+              <p>
+                What happened? I accidentally refreshed the page and now I can't
+                access the submission form anymore. :(
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>1 hour ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107701.png"
+                    alt="Wow"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107952.png"
+                    alt="Sad"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comment 6 (Reply) -->
+        <div class="comment-item reply">
+          <img
+            class="user-avatar"
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/1000px-Amazon_logo.svg.png"
+            alt="Amazon"
+          />
+          <div class="comment-content">
+            <div class="comment-text">
+              <h6>Amazon</h6>
+              <p>
+                Once you refresh the page, your personal code expires. It is
+                very important to activate the code before it expires and not to
+                close or refresh the page until you type in the delivery
+                details.
+              </p>
+            </div>
+            <div class="comment-meta">
+              <p class="comment-actions">
+                I like it . Comment .<small>21 minutes ago</small>
+              </p>
+              <span class="like-count">
+                <div class="like-icons">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107952.png"
+                    alt="Sad"
+                  />
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2107/2107701.png"
+                    alt="Wow"
+                  />
+                </div>
+                <span>15</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmationModal">
+      <div class="modal-content">
+        <h5>
+          Confirmed! We will start preparing the delivery of the prize as soon
+          as you fill in the details of your correct address (ATTENTION: we only
+          ship to valid addresses).
+        </h5>
+        <p>Reminder: only covers a small delivery fee of 1,00$</p>
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <button class="btn btn-secondary" id="cancelOrderBtn">Cancel</button>
+          <button class="btn btn-warning btn-lg" id="confirmOrderBtn">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/script.js"></script>
+  </body>
+</html>
